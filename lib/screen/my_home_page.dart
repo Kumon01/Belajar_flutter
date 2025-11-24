@@ -13,198 +13,249 @@ class _MyHomePageState extends State<MyHomePage> {
   String classesSelected = 'X';
   String majorSelected = 'PPLG';
   String genderSelected = 'Male';
+
   TextEditingController studentName = TextEditingController();
   TextEditingController age = TextEditingController();
-  final List<DropdownMenuEntry<String>> listClasess =
-      <DropdownMenuEntry<String>>[
-        const DropdownMenuEntry(value: "X", label: "X"),
-        const DropdownMenuEntry(value: "XI", label: "XI"),
-        const DropdownMenuEntry(value: "XII", label: "XII"),
-      ];
-  final List<DropdownMenuEntry<String>>
-  listMajors = <DropdownMenuEntry<String>>[
-    const DropdownMenuEntry(
-      value: "PPLG",
-      label: "Pengembangan Perangkat Lunak & Gim (PPLG)",
-    ),
-    const DropdownMenuEntry(
-      value: "TJKT",
-      label: "Teknik Jaringan Komputer & Telekomunikasi",
-    ),
-    const DropdownMenuEntry(
-      value: "MPLB",
-      label: "Manajemen Perkantoran & Layanan Bisnis",
-    ),
-    const DropdownMenuEntry(value: "HR", label: "Hotel & Restoran"),
-    const DropdownMenuEntry(value: "DKV", label: "Desain Komunikasi Visual"),
-    const DropdownMenuEntry(value: "TKR", label: "Teknik Kendaraan Ringan"),
-    const DropdownMenuEntry(value: "TBSM", label: "Teknik Bisnis Sepeda Motor"),
-    const DropdownMenuEntry(value: "TM", label: "Teknik Mesin"),
+
+  final List<DropdownMenuEntry<String>> listClasess = [
+    DropdownMenuEntry(value: "X", label: "X"),
+    DropdownMenuEntry(value: "XI", label: "XI"),
+    DropdownMenuEntry(value: "XII", label: "XII"),
   ];
-  final List<DropdownMenuEntry<String>> genderList =
-      <DropdownMenuEntry<String>>[
-        const DropdownMenuEntry(value: "Male", label: "Male"),
-        const DropdownMenuEntry(value: "Female", label: "Female"),
-      ];
 
-  void _showModalSheet() => showModalBottomSheet(
-    context: context,
-    builder: (builder) {
-      return Container(
-        width: double.infinity,
-        height: 600.0,
-        child: ListView(
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Text(
-                "Add Student",
-                style: TextStyle(fontWeight: FontWeight.bold),
-              ),
-            ),
+  final List<DropdownMenuEntry<String>> listMajors = [
+    DropdownMenuEntry(value: "PPLG", label: "Pengembangan Perangkat Lunak & Gim (PPLG)"),
+    DropdownMenuEntry(value: "TJKT", label: "Teknik Jaringan Komputer & Telekomunikasi"),
+    DropdownMenuEntry(value: "MPLB", label: "Manajemen Perkantoran & Layanan Bisnis"),
+    DropdownMenuEntry(value: "HR", label: "Hotel & Restoran"),
+    DropdownMenuEntry(value: "DKV", label: "Desain Komunikasi Visual"),
+    DropdownMenuEntry(value: "TKR", label: "Teknik Kendaraan Ringan"),
+    DropdownMenuEntry(value: "TBSM", label: "Teknik Bisnis Sepeda Motor"),
+    DropdownMenuEntry(value: "TM", label: "Teknik Mesin"),
+  ];
 
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: TextField(
-                controller: studentName,
-                keyboardType: TextInputType.text,
-                decoration: const InputDecoration(labelText: 'Student Name'),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: DropdownMenu(
-                initialSelection: classesSelected,
-                width: double.infinity,
-                dropdownMenuEntries: listClasess,
-                onSelected: (String? value) {
-                  setState(() {
-                    classesSelected = value as String;
-                  });
-                },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: DropdownMenu(
-                initialSelection: majorSelected,
-                width: double.infinity,
-                dropdownMenuEntries: listMajors,
-                onSelected: (String? value) {
-                  setState(() {
-                    majorSelected = value as String;
-                  });
-                },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: DropdownMenu(
-                initialSelection: genderSelected,
-                width: double.infinity,
-                dropdownMenuEntries: genderList,
-                onSelected: (String? value) {
-                  setState(() {
-                    genderSelected = value as String;
-                  });
-                },
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: TextField(
-                controller: age,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: 'Age'),
-              ),
-            ),
-            ElevatedButton(
-              onPressed: () {
-                print("VALUE STUDENT NAME: ${studentName.text}");
-                print("VALUE STUDENT CLASS: $classesSelected");
-                print("VALUE STUDENT MAJOR: $majorSelected");
-                print("VALUE STUDENT GENDER: $genderSelected");
-                print("VALUE STUDENT AGE: ${age.text}");
+  final List<DropdownMenuEntry<String>> genderList = [
+    DropdownMenuEntry(value: "Male", label: "Male"),
+    DropdownMenuEntry(value: "Female", label: "Female"),
+  ];
 
-                if (age.text == "" || studentName.text == "") {
+  void _showAddModal() {
+    studentName.clear();
+    age.clear();
+    classesSelected = "X";
+    majorSelected = "PPLG";
+    genderSelected = "Male";
+
+    showModalBottomSheet(
+      context: context,
+      builder: (_) {
+        return Container(
+          width: double.infinity,
+          height: 600,
+          child: ListView(
+            children: [
+              Padding(
+                padding: EdgeInsets.all(16),
+                child: Text("Add Student", style: TextStyle(fontWeight: FontWeight.bold)),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: TextField(
+                  controller: studentName,
+                  decoration: InputDecoration(labelText: "Student Name"),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: DropdownMenu(
+                  initialSelection: classesSelected,
+                  width: double.infinity,
+                  dropdownMenuEntries: listClasess,
+                  onSelected: (v) => classesSelected = v!,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: DropdownMenu(
+                  initialSelection: majorSelected,
+                  width: double.infinity,
+                  dropdownMenuEntries: listMajors,
+                  onSelected: (v) => majorSelected = v!,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: DropdownMenu(
+                  initialSelection: genderSelected,
+                  width: double.infinity,
+                  dropdownMenuEntries: genderList,
+                  onSelected: (v) => genderSelected = v!,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: TextField(
+                  controller: age,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(labelText: "Age"),
+                ),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  if (studentName.text.isEmpty || age.text.isEmpty) {
+                    Navigator.pop(context);
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      SnackBar(content: Text("Student name and age must be filled!")),
+                    );
+                    return;
+                  }
+
+                  setState(() {
+                    studentList.add({
+                      "name": studentName.text,
+                      "classess": classesSelected,
+                      "major": majorSelected,
+                      "gender": genderSelected,
+                      "age": age.text,
+                    });
+                  });
+                  
                   Navigator.pop(context);
-                  const snackdemo = SnackBar(
-                    content: Text('Student name and age must be filled!'),
-                    backgroundColor: Colors.red,
-                    elevation: 10,
-                    behavior: SnackBarBehavior.floating,
-                    margin: EdgeInsets.all(5),
-                  );
-                  ScaffoldMessenger.of(context).showSnackBar(snackdemo);
-                  return;
-                }
-
-                studentList.add({
-                  "name": studentName.text,
-                  "classess": classesSelected,
-                  "major": majorSelected,
-                  "age": age.text,
-                  "gender": genderSelected,
-                });
-                Navigator.pop(context);
-
-                print("STUDENT LIST ADDED: $studentList");
-              },
-              child: const Text(
-                "Submit",
-                style: TextStyle(color: Colors.green),
+                },
+                child: Text("Submit", style: TextStyle(color: Colors.green)),
               ),
-            ),
-          ],
-        ),
-      );
-    },
-  );
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _showEditModal(int index) {
+    studentName.text = studentList[index]["name"];
+    age.text = studentList[index]["age"];
+    classesSelected = studentList[index]["classess"];
+    majorSelected = studentList[index]["major"];
+    genderSelected = studentList[index]["gender"];
+
+    showModalBottomSheet(
+      context: context,
+      builder: (_) {
+        return Container(
+          width: double.infinity,
+          height: 600,
+          child: ListView(
+            children: [
+              Padding(
+                padding: EdgeInsets.all(16),
+                child: Text("Update Student", style: TextStyle(fontWeight: FontWeight.bold)),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: TextField(
+                  controller: studentName,
+                  decoration: InputDecoration(labelText: "Student Name"),
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: DropdownMenu(
+                  initialSelection: classesSelected,
+                  width: double.infinity,
+                  dropdownMenuEntries: listClasess,
+                  onSelected: (v) => classesSelected = v!,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: DropdownMenu(
+                  initialSelection: majorSelected,
+                  width: double.infinity,
+                  dropdownMenuEntries: listMajors,
+                  onSelected: (v) => majorSelected = v!,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: DropdownMenu(
+                  initialSelection: genderSelected,
+                  width: double.infinity,
+                  dropdownMenuEntries: genderList,
+                  onSelected: (v) => genderSelected = v!,
+                ),
+              ),
+              Padding(
+                padding: EdgeInsets.all(8),
+                child: TextField(
+                  controller: age,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(labelText: "Age"),
+                ),
+              ),
+              ElevatedButton(
+                onPressed: () {
+                  setState(() {
+                    studentList[index] = {
+                      "name": studentName.text,
+                      "classess": classesSelected,
+                      "major": majorSelected,
+                      "gender": genderSelected,
+                      "age": age.text,
+                    };
+                  });
+
+                  Navigator.pop(context);
+                },
+                child: Text("Update", style: TextStyle(color: Colors.blue)),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  void _deleteStudent(int index) {
+    setState(() {
+      studentList.removeAt(index);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.blue,
-        title: Text(
-          "List Student",
-          textAlign: TextAlign.center,
-          style: TextStyle(color: Colors.white),
-        ),
+        title: Text("List Student", style: TextStyle(color: Colors.white)),
       ),
       body: Container(
         width: double.infinity,
         height: double.infinity,
-        color: Color(0XFF5a7c91),
+        color: Color(0xFF5a7c91),
         padding: EdgeInsets.all(20),
         child: ListView(
           children: [
-            if (studentList.isEmpty) ...[
-              const Text(
+            if (studentList.isEmpty)
+              Text(
                 "Student Has not added",
                 textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Colors.white),
               ),
-            ],
-
-            for (int index = 0; index < studentList.length; index++) ...[
+            for (int index = 0; index < studentList.length; index++)
               MemberCard(
-                name: studentList[index]['name'].toString(),
-                classes: studentList[index]['classess'].toString(),
-                major: studentList[index]['major'].toString(),
-                age: int.parse(studentList[index]['age'].toString()),
-                gender: studentList[index]['gender'].toString(),
+                name: studentList[index]['name'],
+                classes: studentList[index]['classess'],
+                major: studentList[index]['major'],
+                gender: studentList[index]['gender'],
+                age: int.parse(studentList[index]['age']),
+                onEdit: () => _showEditModal(index),
+                onDelete: () => _deleteStudent(index),
               ),
-            ],
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton(
-        onPressed: _showModalSheet,
+        onPressed: _showAddModal,
         child: Text("+"),
       ),
     );
